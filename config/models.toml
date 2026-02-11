@@ -1,0 +1,43 @@
+# 客服填单系统 — 模型与向量配置
+# 用途：意图识别/问答用 DeepSeek；知识库向量化用 Qwen-Embedding；检索用 SQLite+向量库
+
+[chat]
+# 对话模型：用于员工端问答、意图识别、引导反问、坐席智能回答、知识库 QA 生成
+provider = "openai_compatible"
+api_key_env = "DEEPSEEK_API_KEY"
+base_url = "https://api.deepseek.com/v1"
+model = "deepseek-chat"
+temperature = 0.3
+max_tokens = 2048
+timeout = 60.0
+max_retries = 3
+
+[embedding]
+# 向量化模型：仅用于知识库入库时的文本向量化（Qwen / 阿里云百炼）
+provider = "dashscope"
+api_key_env = "DASHSCOPE_API_KEY"
+base_url = "https://dashscope.aliyuncs.com/compatible-mode/v1"
+model = "text-embedding-v4"
+# 向量维度，需与模型一致。text-embedding-v4 默认 1024，可选 64~2048
+embedding_dim = 1024
+timeout = 30.0
+max_retries = 2
+# 新加坡地域请改为: base_url = "https://dashscope-intl.aliyuncs.com/compatible-mode/v1"
+
+[vector_store]
+# 检索：SQLite + 向量库（存 embedding，检索时用余弦/内积相似度）
+type = "sqlite"
+# 可与主业务库同文件或单独文件，例如：
+database_path = "data/vectors.db"
+table_name = "knowledge_embeddings"
+# 必须与 embedding.embedding_dim 一致
+embedding_dim = 1024
+# 检索时返回的 Top-K 条
+top_k = 5
+
+[qa_store]
+# QA 库：存模型从知识库切片生成的 Q&A，用于员工端首轮检索
+type = "sqlite"
+# 可与主业务库或 vector_store 同库
+database_path = "data/app.db"
+table_name = "qa_pairs"

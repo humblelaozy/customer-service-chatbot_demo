@@ -1,0 +1,74 @@
+# 测试接口记录
+# 状态：✅ 通过 | ❌ 失败 | ⏳ 待测
+
+## Phase 0 + 步骤 1（登录）
+
+### 后端 API
+POST /api/auth/login     ✅ 通过
+GET  /api/auth/me        ✅ 通过
+
+### 前端页面
+登录页                   ✅ 通过
+
+---
+
+## 步骤 2（员工端）
+
+### 后端 API
+GET  /api/sessions              ✅ 通过
+POST /api/sessions              ✅ 通过
+GET  /api/sessions/{id}/messages ✅ 通过
+POST /api/sessions/{id}/chat     ✅ 通过
+POST /api/sessions/{id}/transfer ✅ 通过
+
+### 前端页面
+员工端                          ✅ 通过
+
+---
+
+## 步骤 3（坐席端）
+
+### 后端 API
+GET  /api/tickets                    ✅ 通过
+GET  /api/tickets/{id}               ✅ 通过
+GET  /api/tickets/{id}/messages      ✅ 通过
+POST /api/tickets/{id}/reply         ✅ 通过
+POST /api/tickets/{id}/smart-reply   ✅ 通过
+POST /api/tickets/{id}/close         ✅ 通过
+
+### 前端页面
+坐席端                               ✅ 通过
+
+---
+
+## 步骤 4（质检）
+
+### 后端 API
+GET  /api/quality/tickets                ✅ 通过（返回已解决工单，含 has_score）
+GET  /api/quality/tickets/{id}/score     ✅ 通过（未评返回 null，已评返回详情）
+POST /api/quality/tickets/{id}/score     ✅ 通过（提交评分成功，重复提交 409）
+
+### 前端页面
+质检页（工单列表+评分+查看已评分）       ⏳ 待用户测试
+
+### 验收项（步骤 4）
+- [x] 仅展示已解决工单，选中工单可评分
+- [x] 三项分数（★星星点选）与评语可填写并提交成功
+- [x] 再次进入该工单可看到已评分结果（星星只读 + 评语展示）
+
+---
+
+## 步骤 5（知识库）
+
+### 后端 API
+POST /api/knowledge/upload     ✅ 通过（切片 3、QA 8，状态 success）
+GET  /api/knowledge/recent     ✅ 通过（正确返回处理记录列表）
+员工端对话命中新知识              ✅ 通过（退款问题→正确返回知识库内容）
+
+### 前端页面
+知识库页                         ⏳ 待用户测试
+
+### 验收项（步骤 5）
+- [ ] 上传 .md 文件，返回处理结果（切片数、QA 数）
+- [ ] 最近处理列表正确展示（文件名、状态、切片/QA 数、时间）
+- [ ] 员工端对话可利用新上传的知识（问退款等已上传内容，应能正确回答）

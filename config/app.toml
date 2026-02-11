@@ -1,0 +1,14 @@
+# 客服填单系统 — 应用配置（数据库、认证等）
+# 环境变量覆盖：PYCORE_DATABASE_URL, PYCORE_SECRET_KEY 等
+
+[app]
+# 业务库：SQLite 异步（会话、工单、消息、用户、质检、QA）
+database_url = "sqlite+aiosqlite:///./data/app.db"
+# JWT 签发与校验密钥（生产请改为随机长字符串）
+secret_key = "change-me-in-production-secret-key-at-least-32-chars"
+# JWT 算法
+jwt_algorithm = "HS256"
+# Token 有效期（秒），默认 7 天
+jwt_expire_seconds = 604800
+# 是否打印 SQL（开发可 true）
+echo_sql = false

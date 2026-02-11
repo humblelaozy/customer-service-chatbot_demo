@@ -1,0 +1,46 @@
+# 客服填单系统 — 配置包
+from config.model_config import (
+    ModelConfig,
+    ChatModelConfig,
+    EmbeddingModelConfig,
+    VectorStoreConfig,
+    QAStoreConfig,
+    load_model_config,
+    get_model_config,
+    get_chat_llm_config,
+    get_embedding_client,
+    get_embedding_config,
+    get_vector_store_config,
+    get_qa_store_config,
+)
+from config.model_api import (
+    get_chat_provider,
+    chat_api,
+    embed_text,
+    embed_texts,
+    get_vector_store,
+    get_rag_service,
+    rag_reply,
+)
+
+__all__ = [
+    "ModelConfig",
+    "ChatModelConfig",
+    "EmbeddingModelConfig",
+    "VectorStoreConfig",
+    "QAStoreConfig",
+    "load_model_config",
+    "get_model_config",
+    "get_chat_llm_config",
+    "get_embedding_client",
+    "get_embedding_config",
+    "get_vector_store_config",
+    "get_qa_store_config",
+    "get_chat_provider",
+    "chat_api",
+    "embed_text",
+    "embed_texts",
+    "get_vector_store",
+    "get_rag_service",
+    "rag_reply",
+]
